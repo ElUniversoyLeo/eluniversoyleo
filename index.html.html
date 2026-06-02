@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio de Servicios | Marketing Digital & Capacitación</title>
+
+<!--
+  FUENTES TIPOGRÁFICAS DE MARCA
+  ================================
+  ✅ Glacial Indifference  → cargada desde CDN (fontsource)
+  ⚠️  Horizon              → fuente de pago/niche. Instrucciones:
+                             Descarga el archivo HorizonRegular.woff2 y colócalo en la
+                             misma carpeta que este HTML. Está declarada en @font-face abajo.
+  ⚠️  Aliens and Cow       → fuente de pago/niche. Instrucciones:
+                             Descarga el archivo AliensAndCow.woff2 y colócalo en la
+                             misma carpeta que este HTML. Está declarada en @font-face abajo.
+
+  Mientras no tengas los archivos locales, se usarán las fuentes de respaldo indicadas.
+-->
+
+<!-- Glacial Indifference via fontsource CDN -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/glacial-indifference@4.5.14/index.css">
+
+<!-- Tabler Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/webfont/tabler-icons.min.css">
+
+<style>
+/* =========================================================
+   FUENTES DE MARCA — @font-face locales
+   Coloca los archivos .woff2 en la misma carpeta que este HTML
+   ========================================================= */
+
+/* Horizon Font — para títulos principales */
+@font-face {
+  font-family: 'Horizon';
+  src: url('HorizonRegular.woff2') format('woff2'),
+       url('HorizonRegular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Horizon';
+  src: url('HorizonBold.woff2') format('woff2'),
+       url('HorizonBold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Aliens and Cow Font — para subtítulos y acentos */
+@font-face {
+  font-family: 'AliensCow';
+  src: url('AliensAndCow.woff2') format('woff2'),
+       url('AliensAndCow.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================
+   VARIABLES DE MARCA
+   ========================================================= */
+:root {
+  /* Paleta de colores de marca */
+  --c-indigo:   #2b2663;
+  --c-violet:   #51267b;
+  --c-crimson:  #d61c50;
+  --c-orange:   #fa8c20;
+  --c-amber:    #f5b410;
+  --c-yellow:   #fcdf13;
+
+  /* Degradados */
+  --grad-brand: linear-gradient(135deg, #2b2663 0%, #51267b 50%, #d61c50 100%);
+  --grad-warm:  linear-gradient(135deg, #fa8c20 0%, #f5b410 50%, #fcdf13 100%);
+  --grad-hero:  linear-gradient(160deg, #1a1440 0%, #2b2663 40%, #51267b 70%, #8b1a3a 100%);
+
+  /* Tipografía */
+  --font-title:    'Horizon', 'Orbitron', 'Rajdhani', 'Exo 2', sans-serif;
+  --font-accent:   'AliensCow', 'Horizon', 'Orbitron', cursive;
+  --font-body:     'Glacial Indifference', 'Gill Sans', 'Century Gothic', sans-serif;
+
+  /* Layout */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: #f7f5fc;
+  color: var(--c-indigo);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+
+/* =========================================================
+   HERO / CABECERA
+   ========================================================= */
+.hero {
+  background: var(--grad-hero);
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto decorativo de fondo */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,180,16,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214,28,80,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.hero-line { width: 50px; height: 1px; background: var(--c-amber); opacity: 0.7; }
+.hero-diamond {
+  width: 8px; height: 8px;
+  background: var(--c-yellow);
+  transform: rotate(45deg);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-accent);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-amber);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.hero-title span {
+  background: var(--grad-warm);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 1.4rem;
+}
+
+.hero-tagline {
+  color: rgba(255,255,255,0.7);
+  font-size: 15px;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* Botón WhatsApp en hero */
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  padding: 0.75rem 1.8rem;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+}
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+}
+.hero-cta i { font-size: 18px; }
+
+/* Franja decorativa inferior */
+.hero-strip {
+  height: 4px;
+  background: var(--grad-warm);
+}
+
+/* =========================================================
+   NAVEGACIÓN
+   ========================================================= */
+.nav-wrapper {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(43,38,99,0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(43,38,99,0.08);
+}
+
+.nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.85rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  font-weight: 400;
+  color: rgba(43,38,99,0.55);
+  border-bottom: 2.5px solid transparent;
+  transition: all 0.22s;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.nav-btn i { font-size: 15px; }
+.nav-btn:hover { color: var(--c-violet); }
+.nav-btn.active {
+  color: var(--c-crimson);
+  border-bottom-color: var(--c-crimson);
+  background: rgba(214,28,80,0.04);
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+   ========================================================= */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* Secciones */
+.section { display: none; animation: fadeIn 0.3s ease; }
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Encabezado de sección */
+.section-header { margin-bottom: 1.75rem; margin-top: 0.5rem; }
+
+.section-eyebrow {
+  font-family: var(--font-accent);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--c-orange);
+  margin-bottom: 0.4rem;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  color: var(--c-indigo);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.section-desc {
+  color: rgba(43,38,99,0.6);
+  font-size: 14px;
+  margin-top: 0.5rem;
+  max-width: 600px;
+}
+
+/* =========================================================
+   TARJETAS
+   ========================================================= */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(43,38,99,0.1);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  border-color: rgba(81,38,123,0.25);
+  box-shadow: 0 4px 20px rgba(43,38,99,0.08);
+}
+
+.card-header {
+  padding: 1.1rem 1.4rem 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #2b2663, #51267b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--c-amber);
+  font-size: 18px;
+}
+
+.card-title {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--c-indigo);
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+.card-subtitle {
+  font-size: 12px;
+  color: rgba(43,38,99,0.5);
+}
+
+.card-divider {
+  height: 1px;
+  background: rgba(43,38,99,0.07);
+  margin: 0 1.4rem 0.85rem;
+}
+
+.card-body { padding: 0 1.4rem 1.1rem; }
+
+/* =========================================================
+   LISTAS DE CARACTERÍSTICAS
+   ========================================================= */
+.feature-list { list-style: none; }
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: rgba(43,38,99,0.75);
+  border-bottom: 1px solid rgba(43,38,99,0.05);
+}
+.feature-list li:last-child { border-bottom: none; }
+
+.feature-list li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px; height: 6px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--grad-warm);
+}
+
+/* =========================================================
+   GRID DE NICHOS
+   ========================================================= */
+.nichos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+  margin-top: 0.75rem;
+}
+.nicho-pill {
+  background: linear-gradient(135deg, rgba(43,38,99,0.06), rgba(81,38,123,0.08));
+  border: 1px solid rgba(81,38,123,0.2);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 12px;
+  color: var(--c-violet);
+  text-align: center;
+  font-family: var(--font-body);
+  transition: background 0.2s, border-color 0.2s;
+}
+.nicho-pill:hover {
+  background: linear-gradient(135deg, rgba(43,38,99,0.12), rgba(81,38,123,0.15));
+  border-color: rgba(81,38,123,0.4);
+}
+
+/* =========================================================
+   TAGS / BADGES
+   ========================================================= */
+.tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 0.6rem; }
+.tag {
+  font-size: 11px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  border: 1px solid rgba(81,38,123,0.3);
+  color: var(--c-violet);
+  background: rgba(81,38,123,0.06);
+  letter-spacing: 0.03em;
+}
+
+/* =========================================================
+   TARJETAS DE DOS COLUMNAS
+   ========================================================= */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   MÉTRICAS / OVERVIEW
+   ========================================================= */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #ffffff;
+  border: 1px solid rgba(43,38,99,0.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.metric-cell {
+  padding: 1.1rem;
+  text-align: center;
+  border-right: 1px solid rgba(43,38,99,0.08);
+  border-bottom: 1px solid rgba(43,38,99,0.08);
+}
+.metric-cell:nth-child(3n) { border-right: none; }
+.metric-cell:nth-last-child(-n+3) { border-bottom: none; }
+
+.metric-num {
+  font-family: var(--font-title);
+  font-size: 1.7rem;
+  font-weight: 700;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.metric-lbl {
+  font-size: 11px;
+  color: rgba(43,38,99,0.5);
+  margin-top: 3px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   TARJETA DESTACADA / HIGHLIGHT
+   ========================================================= */
+.highlight-card {
+  border-left: 4px solid var(--c-orange) !important;
+  background: rgba(250,140,32,0.04) !important;
+}
+
+.highlight-card .card-body {
+  padding-top: 0.8rem;
+}
+
+.highlight-label {
+  font-family: var(--font-accent);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-orange);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+/* =========================================================
+   CTA BANNERS
+   ========================================================= */
+.cta-banner {
+  background: var(--grad-hero);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(252,223,19,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-title {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+.cta-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 1.2rem;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem 1.6rem;
+  background: var(--grad-warm);
+  color: var(--c-indigo);
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(245,180,16,0.35);
+}
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(245,180,16,0.5);
+}
+
+/* WhatsApp CTA especial */
+.wa-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem 1.6rem;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #ffffff;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+  text-decoration: none;
+}
+.wa-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,211,102,0.45);
+}
+
+/* =========================================================
+   TARJETA DE MINI DATOS
+   ========================================================= */
+.mini-card {
+  background: #ffffff;
+  border: 1px solid rgba(43,38,99,0.1);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+}
+.mini-card-icon {
+  font-size: 26px;
+  color: var(--c-violet);
+  margin-bottom: 6px;
+}
+.mini-card-title {
+  font-family: var(--font-title);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-indigo);
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.mini-card-text {
+  font-size: 12px;
+  color: rgba(43,38,99,0.55);
+  line-height: 1.55;
+}
+
+/* =========================================================
+   PLATAFORMAS / CARDS DE REDES
+   ========================================================= */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin-top: 0.75rem;
+}
+.platform-pill {
+  background: #ffffff;
+  border: 1px solid rgba(43,38,99,0.12);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.5rem;
+  font-size: 12px;
+  color: var(--c-indigo);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.platform-pill:hover {
+  border-color: var(--c-crimson);
+  background: rgba(214,28,80,0.04);
+}
+.platform-pill i { font-size: 20px; color: var(--c-crimson); }
+
+/* =========================================================
+   SEPARADOR DECORATIVO
+   ========================================================= */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2.5rem 0 1.5rem;
+  opacity: 0.3;
+}
+.sd-line { flex: 1; height: 1px; background: var(--c-indigo); }
+.sd-dot { width: 5px; height: 5px; background: var(--c-amber); transform: rotate(45deg); }
+
+/* =========================================================
+   FOOTER DEL PORTAFOLIO
+   ========================================================= */
+.portfolio-footer {
+  background: var(--c-indigo);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+.footer-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.2rem;
+}
+.fo-line { width: 50px; height: 1px; background: var(--c-amber); opacity: 0.5; }
+.fo-diamond { width: 6px; height: 6px; background: var(--c-yellow); transform: rotate(45deg); }
+
+.footer-text {
+  font-family: var(--font-accent);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 1rem;
+}
+.footer-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.footer-wa:hover { background: rgba(255,255,255,0.15); }
+.footer-wa i { color: #25D366; font-size: 16px; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 600px) {
+  .hero { padding: 3rem 1.25rem 2.5rem; }
+  .hero-title { font-size: 1.7rem; }
+  .main { padding: 1.5rem 1rem 3rem; }
+  .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+  .metric-cell:nth-child(2n) { border-right: none; }
+  .metric-cell:nth-child(3) { border-bottom: 1px solid rgba(43,38,99,0.08); }
+  .nav-btn { padding: 0.75rem 0.9rem; font-size: 11px; }
+  .platform-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* =========================================================
+   ANIMACIONES ENTRADA
+   ========================================================= */
+.fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero">
+  <div class="hero-ornament">
+    <div class="hero-line"></div>
+    <div class="hero-diamond"></div>
+    <div class="hero-line"></div>
+  </div>
+  <div class="hero-eyebrow">Marketing Digital · Capacitación · Presencia Online</div>
+  <h1 class="hero-title">Portafolio de <span>Servicios</span></h1>
+  <p class="hero-subtitle">Estrategia · Diseño · Formación</p>
+  <p class="hero-tagline">Soluciones estratégicas para marcas que quieren crecer con identidad, presencia y propósito.</p>
+  <a href="https://wa.me/c/573104115126" target="_blank" rel="noopener noreferrer" class="hero-cta">
+    <i class="ti ti-brand-whatsapp"></i>
+    Ver catálogo en WhatsApp
+  </a>
+</section>
+<div class="hero-strip"></div>
+
+<!-- =========================================================
+     NAVEGACIÓN
+     ========================================================= -->
+<div class="nav-wrapper">
+  <nav class="nav" role="navigation" aria-label="Secciones del portafolio">
+    <button class="nav-btn active" onclick="showSection('inicio')" aria-current="page">
+      <i class="ti ti-home" aria-hidden="true"></i> Inicio
+    </button>
+    <button class="nav-btn" onclick="showSection('contenido')">
+      <i class="ti ti-photo" aria-hidden="true"></i> Contenido
+    </button>
+    <button class="nav-btn" onclick="showSection('redes')">
+      <i class="ti ti-brand-instagram" aria-hidden="true"></i> Redes
+    </button>
+    <button class="nav-btn" onclick="showSection('piezas')">
+      <i class="ti ti-palette" aria-hidden="true"></i> Piezas
+    </button>
+    <button class="nav-btn" onclick="showSection('google')">
+      <i class="ti ti-map-pin" aria-hidden="true"></i> Google
+    </button>
+    <button class="nav-btn" onclick="showSection('whatsapp')">
+      <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp
+    </button>
+    <button class="nav-btn" onclick="showSection('capacitacion')">
+      <i class="ti ti-school" aria-hidden="true"></i> Capacitación
+    </button>
+  </nav>
+</div>
+
+<!-- =========================================================
+     CONTENIDO PRINCIPAL
+     ========================================================= -->
+<main class="main">
+
+  <!-- ─── INICIO ─── -->
+  <section class="section active" id="sec-inicio">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">Bienvenido al portafolio</div>
+      <h2 class="section-title">Servicios disponibles</h2>
+      <p class="section-desc">Explora cada categoría para conocer en detalle las soluciones disponibles. Cada propuesta se adapta a tus necesidades, objetivos y presupuesto.</p>
+    </div>
+
+    <div class="metrics-strip fade-up">
+      <div class="metric-cell">
+        <div class="metric-num">6</div>
+        <div class="metric-lbl">Áreas de servicio</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">10+</div>
+        <div class="metric-lbl">Nichos atendidos</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">100%</div>
+        <div class="metric-lbl">Personalizado</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">✦</div>
+        <div class="metric-lbl">Contenido digital</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">◆</div>
+        <div class="metric-lbl">Piezas & diseño</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">★</div>
+        <div class="metric-lbl">Capacitación</div>
+      </div>
+    </div>
+
+    <div class="card fade-up">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-layout-grid" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">¿Qué incluye este portafolio?</div>
+          <div class="card-subtitle">Seis grandes áreas estratégicas</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <ul class="feature-list">
+          <li>Creación de contenido digital para múltiples nichos de mercado</li>
+          <li>Administración y gestión profesional de redes sociales</li>
+          <li>Google Business: creación, optimización y posicionamiento local</li>
+          <li>Optimización estratégica de WhatsApp Business</li>
+          <li>Creación de piezas digitales: catálogos, menús, QR y más</li>
+          <li>Capacitación de personal para restaurantes y establecimientos de servicio</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card highlight-card fade-up">
+      <div class="card-body" style="padding: 1rem 1.4rem;">
+        <div class="highlight-label">Cotización personalizada</div>
+        <p style="font-size: 13px; color: rgba(43,38,99,0.7);">Cada propuesta se ajusta a las necesidades específicas del cliente. El valor depende del volumen de contenidos, número de participantes en talleres y alcance del servicio contratado.</p>
+      </div>
+    </div>
+
+    <div class="cta-banner fade-up">
+      <div class="cta-title">¿Hablamos de tu proyecto?</div>
+      <p class="cta-sub">Escríbenos directamente y recibe una propuesta personalizada</p>
+      <a href="https://wa.me/c/573104115126" target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+        <i class="ti ti-brand-whatsapp"></i>
+        Contactar por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── CONTENIDO DIGITAL ─── -->
+  <section class="section" id="sec-contenido">
+    <div class="section-header">
+      <div class="section-eyebrow">Servicio 01</div>
+      <h2 class="section-title">Creación de contenido digital</h2>
+      <p class="section-desc">Producción estratégica de contenido adaptado a la identidad visual, el tono de comunicación y los objetivos de cada marca.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-photo-video" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">¿Qué incluye?</div>
+          <div class="card-subtitle">Tipos de contenido disponibles</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <ul class="feature-list">
+          <li>Fotografía con edición y tratamiento de imagen profesional</li>
+          <li>Videos cortos y reels optimizados para cada plataforma</li>
+          <li>Plantillas de marca reutilizables y editables</li>
+          <li>Textos y copies con enfoque persuasivo y posicionamiento de marca</li>
+          <li>Calendarios de contenido mensuales</li>
+          <li>Estrategia de publicación y frecuencia por red social</li>
+          <li>Adaptación del contenido al lenguaje de cada nicho</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Nichos que atendemos</div>
+          <div class="card-subtitle">Sectores con estrategia especializada</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <div class="nichos-grid">
+          <div class="nicho-pill">Salud estética</div>
+          <div class="nicho-pill">Salud oral</div>
+          <div class="nicho-pill">Salud mental</div>
+          <div class="nicho-pill">Coaching</div>
+          <div class="nicho-pill">Tecnología</div>
+          <div class="nicho-pill">Joyería</div>
+          <div class="nicho-pill">Artesanías</div>
+          <div class="nicho-pill">Inmobiliaria</div>
+          <div class="nicho-pill">Restaurantes</div>
+          <div class="nicho-pill">Y más...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div class="cta-title">¿Tienes un nicho específico?</div>
+      <p class="cta-sub">Consultamos y diseñamos una estrategia a la medida de tu sector</p>
+      <a href="https://wa.me/c/573104115126" target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+        <i class="ti ti-brand-whatsapp"></i>
+        Consultar por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── REDES SOCIALES ─── -->
+  <section class="section" id="sec-redes">
+    <div class="section-header">
+      <div class="section-eyebrow">Servicio 02</div>
+      <h2 class="section-title">Gestión de redes sociales</h2>
+      <p class="section-desc">Administración integral de tu presencia digital para que tu marca comunique con consistencia, atractivo y propósito en cada plataforma.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-settings-2" aria-hidden="true"></i></div>
+          <div>
+            <div class="card-title">Gestión operativa</div>
+            <div class="card-subtitle">Actividad diaria</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>Publicaciones programadas</li>
+            <li>Interacción con seguidores</li>
+            <li>Monitoreo de mensajes</li>
+            <li>Reportes de desempeño</li>
+            <li>Gestión de comentarios</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+          <div>
+            <div class="card-title">Estrategia</div>
+            <div class="card-subtitle">Crecimiento orgánico</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>Análisis de audiencia</li>
+            <li>Estrategia de hashtags</li>
+            <li>Contenido por tendencias</li>
+            <li>Identidad de marca unificada</li>
+            <li>Cronograma editorial</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-brand-instagram" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Plataformas gestionadas</div>
+          <div class="card-subtitle">Presencia multicanal integrada</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <div class="platform-grid">
+          <div class="platform-pill">
+            <i class="ti ti-brand-instagram" aria-hidden="true"></i>
+            Instagram
+          </div>
+          <div class="platform-pill">
+            <i class="ti ti-brand-facebook" aria-hidden="true"></i>
+            Facebook
+          </div>
+          <div class="platform-pill">
+            <i class="ti ti-brand-tiktok" aria-hidden="true"></i>
+            TikTok
+          </div>
+          <div class="platform-pill">
+            <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+            LinkedIn
+          </div>
+          <div class="platform-pill">
+            <i class="ti ti-brand-youtube" aria-hidden="true"></i>
+            YouTube
+          </div>
+          <div class="platform-pill">
+            <i class="ti ti-brand-pinterest" aria-hidden="true"></i>
+            Pinterest
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div class="cta-title">Tus redes en manos expertas</div>
+      <p class="cta-sub">El número de piezas y publicaciones se define según tus objetivos y presupuesto</p>
+      <a href="https://wa.me/c/573104115126" target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+        <i class="ti ti-brand-whatsapp"></i>
+        Solicitar información
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── PIEZAS DIGITALES ─── -->
+  <section class="section" id="sec-piezas">
+    <div class="section-header">
+      <div class="section-eyebrow">Servicio 05</div>
+      <h2 class="section-title">Piezas & material digital</h2>
+      <p class="section-desc">Diseño de material visual profesional que potencia tu presencia, facilita la navegación del cliente y eleva la percepción de tu marca.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-vector-bezier" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">¿Qué diseñamos?</div>
+          <div class="card-subtitle">Formatos digitales disponibles</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <ul class="feature-list">
+          <li>Catálogos digitales de productos y/o servicios</li>
+          <li>Portafolios de marca y presentaciones corporativas</li>
+          <li>Menús digitales interactivos para restaurantes y cafeterías</li>
+          <li>Habladores y material promocional digital</li>
+          <li>Códigos QR personalizados con identidad visual de marca</li>
+          <li>Piezas para redes sociales: stories, banners, carruseles y posts</li>
+          <li>Material para impulsar calificaciones y reseñas en Google</li>
+          <li>Acceso a menú mediante escaneo de código QR</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-icon"><i class="ti ti-qrcode" aria-hidden="true"></i></div>
+        <div class="mini-card-title">QR personalizado</div>
+        <p class="mini-card-text">Diseñado con los colores e identidad visual de tu marca. Enlaza a tu menú, catálogo, redes o WhatsApp.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-icon"><i class="ti ti-book" aria-hidden="true"></i></div>
+        <div class="mini-card-title">Menús digitales</div>
+        <p class="mini-card-text">Interactivos, actualizables y fáciles de compartir. Sin impresión, sin desactualización.</p>
+      </div>
+    </div>
+
+    <div class="card highlight-card" style="margin-top: 1rem;">
+      <div class="card-body" style="padding: 1rem 1.4rem;">
+        <div class="highlight-label">A tener en cuenta</div>
+        <p style="font-size: 13px; color: rgba(43,38,99,0.7);">El número de piezas, formatos y entregables se define junto al cliente según sus objetivos y necesidades de comunicación. Cada propuesta es única y personalizada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GOOGLE BUSINESS ─── -->
+  <section class="section" id="sec-google">
+    <div class="section-header">
+      <div class="section-eyebrow">Servicio 03</div>
+      <h2 class="section-title">Google Business</h2>
+      <p class="section-desc">Presencia optimizada en Google para que tus clientes te encuentren en el momento exacto en que te buscan, en el lugar y horario correcto.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Creación & optimización</div>
+          <div class="card-subtitle">Perfil profesional en Google</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <ul class="feature-list">
+          <li>Creación y verificación del perfil de Google Business</li>
+          <li>Optimización completa: descripción, categorías, fotos y horarios</li>
+          <li>Estrategia para obtener reseñas y mejorar la calificación del negocio</li>
+          <li>Gestión y respuesta a reseñas de clientes</li>
+          <li>Publicaciones regulares dentro del perfil de Google</li>
+          <li>Posicionamiento local en búsquedas de Google Maps</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-star" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">¿Por qué importa?</div>
+          <div class="card-subtitle">Beneficios clave del posicionamiento local</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <ul class="feature-list">
+          <li>Mayor visibilidad en búsquedas locales y en Google Maps</li>
+          <li>Más llamadas, visitas físicas y mensajes de clientes potenciales</li>
+          <li>Reputación digital sólida, verificada y gestionada</li>
+          <li>Diferenciación y ventaja competitiva frente a tu competencia local</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div class="cta-title">¿Tu negocio aparece en Google?</div>
+      <p class="cta-sub">Auditamos tu perfil actual y te decimos cómo mejorarlo</p>
+      <a href="https://wa.me/c/573104115126" target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+        <i class="ti ti-brand-whatsapp"></i>
+        Solicitar auditoría
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── WHATSAPP BUSINESS ─── -->
+  <section class="section" id="sec-whatsapp">
+    <div class="section-header">
+      <div class="section-eyebrow">Servicio 04</div>
+      <h2 class="section-title">WhatsApp Business</h2>
+      <p class="section-desc">Transforma tu WhatsApp en un canal de ventas, atención y fidelización profesional, efectivo y siempre disponible para tus clientes.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background: linear-gradient(135deg, #128C7E, #25D366);">
+          <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+        </div>
+        <div>
+          <div class="card-title">Optimización completa</div>
+          <div class="card-subtitle">Canal de comunicación profesional</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <ul class="feature-list">
+          <li>Configuración profesional del perfil de empresa</li>
+          <li>Catálogo de productos y/o servicios integrado en la app</li>
+          <li>Mensajes automáticos: bienvenida, ausencia y respuestas rápidas</li>
+          <li>Etiquetas y organización de contactos y conversaciones</li>
+          <li>Integración con la estrategia general de redes sociales</li>
+          <li>Enlace directo y código QR personalizado para fácil acceso de clientes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-icon" style="color: #25D366;"><i class="ti ti-messages" aria-hidden="true"></i></div>
+        <div class="mini-card-title">Atención inmediata</div>
+        <p class="mini-card-text">Respuestas automáticas configuradas para atender a tus clientes en cualquier momento.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-icon" style="color: #25D366;"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+        <div class="mini-card-title">Canal de ventas</div>
+        <p class="mini-card-text">Catálogo integrado para que tus clientes exploren y compren directamente desde WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="cta-banner" style="background: linear-gradient(160deg, #075E54 0%, #128C7E 50%, #25D366 100%);">
+      <div class="cta-title">¿Conoce nuestro catálogo de servicios?</div>
+      <p class="cta-sub">Visita nuestro catálogo de WhatsApp Business</p>
+      <a href="https://wa.me/c/573104115126" target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+        <i class="ti ti-brand-whatsapp"></i>
+        Ver catálogo completo
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── CAPACITACIÓN ─── -->
+  <section class="section" id="sec-capacitacion">
+    <div class="section-header">
+      <div class="section-eyebrow">Servicio 06</div>
+      <h2 class="section-title">Capacitación de personal</h2>
+      <p class="section-desc">Formación especializada para equipos de restaurantes, bares, cafeterías y establecimientos de servicio. Elevamos la experiencia del cliente desde adentro hacia afuera.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">Áreas de formación</div>
+          <div class="card-subtitle">Talleres y programas disponibles</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <ul class="feature-list">
+          <li>Atención al cliente: técnicas y protocolos de excelencia</li>
+          <li>Servicio de mesa y bar: estándares y procedimientos</li>
+          <li>Etiqueta y glamour en la mesa</li>
+          <li>Comunicación asertiva con clientes y entre equipos</li>
+          <li>Trabajo en equipo y cultura organizacional</li>
+          <li>Protocolos de higiene, presentación e imagen personal</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+        <div class="mini-card-title">¿Para quién?</div>
+        <p class="mini-card-text">Restaurantes, bares, discotecas, cafeterías, hoteles y cualquier negocio enfocado en la experiencia del cliente.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-icon"><i class="ti ti-adjustments-alt" aria-hidden="true"></i></div>
+        <div class="mini-card-title">Formato flexible</div>
+        <p class="mini-card-text">Sesiones presenciales o virtuales. Duración y número de participantes adaptados a cada equipo y turnos de trabajo.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 1rem;">
+      <div class="card-header">
+        <div class="card-icon"><i class="ti ti-checklist" aria-hidden="true"></i></div>
+        <div>
+          <div class="card-title">¿Cómo funciona?</div>
+          <div class="card-subtitle">Proceso de contratación</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <ul class="feature-list">
+          <li>Diagnóstico inicial de las necesidades del equipo</li>
+          <li>Diseño del programa a medida según el tipo de negocio</li>
+          <li>Definición de fechas, horarios y número de participantes</li>
+          <li>Ejecución del taller o capacitación</li>
+          <li>Seguimiento y retroalimentación post-formación</li>
+        </ul>
+        <div style="margin-top: 0.75rem; padding: 0.6rem 0.8rem; background: rgba(245,180,16,0.08); border-left: 3px solid var(--c-amber); border-radius: 4px; font-size: 13px; color: rgba(43,38,99,0.7);">
+          El valor de los talleres depende de la cantidad de personas, la duración y los temas a desarrollar.
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div class="cta-title">Transforma la experiencia de tu equipo</div>
+      <p class="cta-sub">Cuéntanos sobre tu establecimiento y diseñamos el programa ideal</p>
+      <a href="https://wa.me/c/573104115126" target="_blank" rel="noopener noreferrer" class="wa-cta-btn">
+        <i class="ti ti-brand-whatsapp"></i>
+        Consultar disponibilidad
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="portfolio-footer">
+  <div class="footer-ornament">
+    <div class="fo-line"></div>
+    <div class="fo-diamond"></div>
+    <div class="fo-line"></div>
+  </div>
+  <p class="footer-text">Marketing Digital · Capacitación · Presencia Online</p>
+  <a href="https://wa.me/c/573104115126" target="_blank" rel="noopener noreferrer" class="footer-wa">
+    <i class="ti ti-brand-whatsapp"></i>
+    Contáctanos por WhatsApp Business
+  </a>
+</footer>
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+<script>
+  // Navegación entre secciones
+  const sectionMap = {
+    'inicio':       'sec-inicio',
+    'contenido':    'sec-contenido',
+    'redes':        'sec-redes',
+    'piezas':       'sec-piezas',
+    'google':       'sec-google',
+    'whatsapp':     'sec-whatsapp',
+    'capacitacion': 'sec-capacitacion'
+  };
+
+  function showSection(id) {
+    // Ocultar todas las secciones
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    // Mostrar la sección seleccionada
+    const target = document.getElementById(sectionMap[id]);
+    if (target) target.classList.add('active');
+
+    // Actualizar botón activo en nav
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.remove('active');
+      b.removeAttribute('aria-current');
+    });
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const keys = Object.keys(sectionMap);
+    const idx = keys.indexOf(id);
+    if (navBtns[idx]) {
+      navBtns[idx].classList.add('active');
+      navBtns[idx].setAttribute('aria-current', 'page');
+    }
+
+    // Scroll al inicio del contenido
+    const mainEl = document.querySelector('.main');
+    if (mainEl) {
+      mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Disparar animaciones fade-up
+    setTimeout(() => triggerFadeUp(), 50);
+  }
+
+  // Animaciones de entrada
+  function triggerFadeUp() {
+    const activeSection = document.querySelector('.section.active');
+    if (!activeSection) return;
+    const elements = activeSection.querySelectorAll('.fade-up');
+    elements.forEach((el, i) => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), i * 80);
+    });
+  }
+
+  // Inicializar animaciones al cargar
+  document.addEventListener('DOMContentLoaded', () => {
+    triggerFadeUp();
+  });
+
+  // Observador de intersección para elementos fuera del hero
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
